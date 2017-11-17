@@ -2,7 +2,9 @@
 
 Google Guice for spigot
 
-To learn more about Google's Guice vist https://github.com/google/guice
+To learn more about [`Google's Guice`](https://github.com/google/guice)
+
+For the [`Motivation`](https://github.com/google/guice/wiki/Motivation)behind this project
 
 ## Maven
 
@@ -23,4 +25,32 @@ To learn more about Google's Guice vist https://github.com/google/guice
 
 ## Usage
 
-For a simple code [`example`](https://github.com/lucko/helper/blob/master/README.md)
+For a simple code [`example`](https://github.com/servide/pluggy/tree/master/PluggyExample)
+
+All of Google's Guice feature are enabled
+
+* [`bindings`](https://github.com/google/guice/wiki/Bindings)
+* [`scopes`](https://github.com/google/guice/wiki/Scopes)
+* [`injections`](https://github.com/google/guice/wiki/Injections)
+* [`aop`](https://github.com/google/guice/wiki/AOP)
+
+For a full [`quick start`](https://github.com/google/guice/wiki/GettingStarted) guide
+
+### A basic plugin
+
+```java
+public class ExamplePlugin extends PluggyPlugin {
+
+	@Inject
+	@PluginLogger
+	Logger logger;
+
+	@Override
+	public void enable()
+	{
+		logger.info("ExamplePlugin loaded!");
+	
+	}
+
+}
+```
