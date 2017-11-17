@@ -36,10 +36,49 @@ All of Google's Guice feature are enabled
 
 For a full [`quick start`](https://github.com/google/guice/wiki/GettingStarted) guide
 
-### A basic plugin
+To start extend PluggyPlugin
 
 ```java
-public class ExamplePlugin extends PluggyPlugin {
+public class ExamplePlugin extends PluggyPlugin
+```
+
+Now you will have these methods available to you
+
+```java
+	@Override
+	public void enable()
+	{
+	}
+
+	@Override
+	public void disable()
+	{
+	}
+
+	@Override
+	public void configure(Binder binder)
+	{
+	}
+```
+
+You can use `binder` in the configure method body to perform regular guice usage
+
+Read [`Guide to Google Guice`](http://www.baeldung.com/guice), if you are still having trouble
+
+To install a module simply 
+
+```java
+	@Override
+	public void enable()
+	{
+	    install(ExampleModule.class);
+	}
+```
+
+'ExampleModule' looks something like so
+
+```java
+public class ExampleModule extends PluggyModule {
 
 	@Inject
 	@PluginLogger
@@ -48,8 +87,7 @@ public class ExamplePlugin extends PluggyPlugin {
 	@Override
 	public void enable()
 	{
-		logger.info("ExamplePlugin loaded!");
-	
+		logger.info("ExampleModule enabled!");
 	}
 
 }
