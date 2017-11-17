@@ -20,3 +20,7 @@ To learn more about Google's Guice vist https://github.com/google/guice
     <version>1.0-20171117.022138-1</version>
 </dependency>
 ```
+
+## Usage
+
+For a simple code [`example`](https://github.com/lucko/helper/blob/master/README.md)
